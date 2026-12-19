@@ -17,6 +17,7 @@
 - XML namespace renamed to `lambogenius-gcp-gsm-properties-provider`. Update the `xmlns`, `schemaLocation` and `<…:config>` element in your Mule configuration.
 - Property prefix renamed from `pcln-gsm::` to `lg-gsm::`.
 - A missing or unreadable secret now fails application startup when `fail_on_missing_property` is `true` (the default). Previously it silently resolved to an empty string. Prefix the key with `?` to make an individual secret optional.
+- Removed the unused **Files** tab (`files` parameter) from the configuration; its values were never read. Remove any `files` element from the `<…:config>` element. Use `file://` or `file-plain://` keys to write secrets to files.
 
 ### _Fixed Issues_
 | Description |
