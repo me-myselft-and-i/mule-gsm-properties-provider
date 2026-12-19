@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%-5p %d [%t] %c: %m%n"/>
+<!--            <PatternLayout pattern="%-5p %d %50.50c: %m%n"/>-->
+        </Console>
+        <RollingFile name="file" fileName="..${sys:file.separator}logs${sys:file.separator}mule-gcp-gsm-properties-provider.log"
+           filePattern="..${sys:file.separator}logs${sys:file.separator}mule-gcp-gsm-properties-provider-%i.log">
+            <PatternLayout pattern="%-5p %d [%t] %c: %m%n"/>
+<!--            <PatternLayout pattern="%-5p %d [%t] [processor: %X{processorPath}; event: %X{correlationId}] %c: %m%n"/>-->
+            <SizeBasedTriggeringPolicy size="10 MB"/>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+
+        <Logger name="com.lambogenius.mule.extension.gsm.properties.provider.api" level="DEBUG" />
+
+        <AsyncRoot level="DEBUG">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="file"/>
+
+        </AsyncRoot>
+    </Loggers>
+
+</Configuration>

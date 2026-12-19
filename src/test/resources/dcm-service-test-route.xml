@@ -1,0 +1,15 @@
+<mule xmlns:lambogenius-gcp-gsm-properties-provider="http://www.mulesoft.org/schema/mule/lambogenius-gcp-gsm-properties-provider" xmlns="http://www.mulesoft.org/schema/mule/core"
+	  xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/lambogenius-gcp-gsm-properties-provider http://www.mulesoft.org/schema/mule/lambogenius-gcp-gsm-properties-provider/current/mule-lambogenius-gcp-gsm-properties-provider.xsd">
+	<lambogenius-gcp-gsm-properties-provider:config name="LamboGenius_GCP_GSM_Properties_Provider_Config" doc:name="LamboGenius GCP GSM Properties Provider Config" doc:id="f0699ba9-3ef5-4108-8664-4669e1ff68ba" gcpProjectName="my-gcp-project" />
+
+	<flow name="readProperties1">
+        <set-payload value="${lg-gsm::dynamics-username}" />
+    </flow>
+
+    <flow name="readProperties2">
+        <set-payload value='${lg-gsm::@1@dynamics-username}' />
+    </flow>
+
+</mule>
