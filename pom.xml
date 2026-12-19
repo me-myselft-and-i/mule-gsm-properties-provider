@@ -251,12 +251,6 @@
       <layout>default</layout>
     </pluginRepository>
     <pluginRepository>
-      <id>maven-central2</id>
-      <name>maven central</name>
-      <url>https://mvnrepository.com/</url>
-      <layout>default</layout>
-    </pluginRepository>
-    <pluginRepository>
       <id>mule-public</id>
       <name>mule-public</name>
       <url>https://repository.mulesoft.org/nexus/content/repositories/public/</url>
