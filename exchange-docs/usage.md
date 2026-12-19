@@ -44,6 +44,8 @@ Add the dependency. The `groupId` is the ID of the Anypoint organization the plu
 
 Once the dependency is added, the `LamboGenius GCP GSM Properties Provider` appears in the Mule Palette in Anypoint Studio.
 
+![Mule Palette listing the LamboGenius GCP GSM Properties Provider](resources/mule-palette.png)
+
 ## 2.1. Additional dependencies
 
 The `mule-maven-plugin` loads the provider while it builds your application, so these libraries must also be on the application's classpath. Without them the build fails with errors such as `A required class was missing ... Lcom/jayway/jsonpath/Configuration;`.
@@ -114,7 +116,13 @@ If the plugin doesn't show up in the palette:
 
 In Anypoint Studio, open **Global Elements → Create**, search for `LamboGenius GCP GSM Properties Provider Config` and fill in the attributes below.
 
+![Choose Global Type dialog filtered to the provider configuration](resources/create-configuration.png)
+
+![Global Element Properties dialog for the provider configuration](resources/configuration-attributes.png)
+
 Place the provider configuration above every other global element except `global-property`, so that later configuration files can use `lg-gsm::` properties.
+
+![global.xml with the provider configuration right after global-property](resources/global-xml-provider-config.png)
 
 ```xml
 <lambogenius-gcp-gsm-properties-provider:config
@@ -140,11 +148,17 @@ With the default `gcpProjectName`, the project comes from `GCP_PROJECT_NAME`, wh
 - `GCP_PROJECT_NAME=your-gcp-project-id`
 - `GOOGLE_APPLICATION_CREDENTIALS=/path/to/application_default_credentials.json` (only if you don't use `gcloud auth application-default login`)
 
+![Run configuration Environment tab for a Mule application](resources/studio-run-app-configuration.png)
+
+![Run configuration Environment tab for an MUnit test](resources/studio-run-munit-configuration.png)
+
 **Maven on the command line:** add the property to `.mvn/maven.config`:
 
 ```text
 -DGCP_PROJECT_NAME=your-gcp-project-id
 ```
+
+![.mvn/maven.config containing the GCP_PROJECT_NAME property](resources/maven-config.png)
 
 Add `.mvn/maven.config` to `.gitignore` so local values aren't committed:
 
