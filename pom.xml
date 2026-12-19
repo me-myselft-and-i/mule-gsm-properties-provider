@@ -6,7 +6,8 @@
     <artifactId>mule-modules-parent</artifactId>
     <version>1.1.3</version>
   </parent>
-  <groupId>5f3eaae6-cac6-4ced-bb4a-0d131b0b4e9f</groupId>
+  <!-- Exchange requires the groupId to be the Anypoint organization ID; keep in sync with anypoint.org.id below -->
+  <groupId>YOUR_ANYPOINT_ORG_ID</groupId>
   <artifactId>mule-gcp-gsm-properties-provider</artifactId>
   <version>0.0.18-SNAPSHOT</version>
   <packaging>mule-extension</packaging>
@@ -18,16 +19,13 @@
     <url>https://github.com/me-myselft-and-i/mule-gsm-properties-provider</url>
   </scm>
   <distributionManagement>
+    <!-- Releases are published to Anypoint Exchange; credentials come from the matching <server> in ~/.m2/settings.xml -->
     <repository>
-      <id>central</id>
-      <!--suppress UnresolvedMavenProperty -->
-      <url>${pcln.releases.url}</url>
+      <id>${mule.exchange.distribution.repo.id}</id>
+      <name>Anypoint Exchange</name>
+      <url>${mule.exchange.distribution.url}</url>
+      <layout>default</layout>
     </repository>
-    <snapshotRepository>
-      <id>snapshots</id>
-      <!--suppress UnresolvedMavenProperty -->
-      <url>${pcln.snapshots.url}</url>
-    </snapshotRepository>
   </distributionManagement>
   <properties>
     <categories>[Mule Extension]</categories>
@@ -44,8 +42,10 @@
     <maven.project.info.reports.plugin.version>3.4.1</maven.project.info.reports.plugin.version>
     <maven.enforcer.plugin.version>1.4.1</maven.enforcer.plugin.version>
     <maven-compiler-plugin-version>3.10.1</maven-compiler-plugin-version>
-    <mule.exchange.distribution.url>https://maven.eu1.anypoint.mulesoft.com/api/v1/organizations/5f3eaae6-cac6-4ced-bb4a-0d131b0b4e9f/maven</mule.exchange.distribution.url>
-    <mule.exchange.distribution.repo.id>exchange-rw-pcln</mule.exchange.distribution.repo.id>
+    <anypoint.org.id>YOUR_ANYPOINT_ORG_ID</anypoint.org.id>
+    <anypoint.exchange.host>https://maven.anypoint.mulesoft.com</anypoint.exchange.host>
+    <mule.exchange.distribution.url>${anypoint.exchange.host}/api/v1/organizations/${anypoint.org.id}/maven</mule.exchange.distribution.url>
+    <mule.exchange.distribution.repo.id>exchange-rw-lg</mule.exchange.distribution.repo.id>
       <org.mule.runtime.version>4.6.3</org.mule.runtime.version>
   </properties>
   <dependencyManagement>
@@ -139,37 +139,37 @@
     <repository>
       <id>Repository</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v2/maven</url>
+      <url>${anypoint.exchange.host}/api/v2/maven</url>
       <layout>default</layout>
     </repository>
     <repository>
       <id>anypoint-exchange-v2</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v2/maven</url>
+      <url>${anypoint.exchange.host}/api/v2/maven</url>
       <layout>default</layout>
     </repository>
     <repository>
       <id>anypoint-exchange-v3</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/maven</url>
+      <url>${anypoint.exchange.host}/api/v3/maven</url>
       <layout>default</layout>
     </repository>
     <repository>
-      <id>anypoint-exchange-v1-pcl</id>
+      <id>anypoint-exchange-v1-lg</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v1/organizations/5f3eaae6-cac6-4ced-bb4a-0d131b0b4e9f/maven</url>
+      <url>${anypoint.exchange.host}/api/v1/organizations/${anypoint.org.id}/maven</url>
       <layout>default</layout>
     </repository>
     <repository>
-      <id>anypoint-exchange-v2-pcl</id>
+      <id>anypoint-exchange-v2-lg</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v2/organizations/5f3eaae6-cac6-4ced-bb4a-0d131b0b4e9f/maven</url>
+      <url>${anypoint.exchange.host}/api/v2/organizations/${anypoint.org.id}/maven</url>
       <layout>default</layout>
     </repository>
     <repository>
-      <id>anypoint-exchange-v3-pcl</id>
+      <id>anypoint-exchange-v3-lg</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/5f3eaae6-cac6-4ced-bb4a-0d131b0b4e9f/maven</url>
+      <url>${anypoint.exchange.host}/api/v3/organizations/${anypoint.org.id}/maven</url>
       <layout>default</layout>
     </repository>
     <repository>
@@ -188,16 +188,6 @@
       <id>mule-public</id>
       <name>mule-public</name>
       <url>https://repository.mulesoft.org/nexus/content/repositories/public/</url>
-    </repository>
-    <repository>
-      <releases>
-        <enabled>true</enabled>
-      </releases>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-      <id>central</id>
-      <url>artifactregistry://us-maven.pkg.dev/pcln-pl-artifacts-prod/libs-releases-local</url>
     </repository>
   </repositories>
   <pluginRepositories>
@@ -233,25 +223,25 @@
     <pluginRepository>
       <id>Repository</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v1/maven</url>
+      <url>${anypoint.exchange.host}/api/v1/maven</url>
       <layout>default</layout>
     </pluginRepository>
     <pluginRepository>
       <id>anypoint-exchange-v2</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v2/maven</url>
+      <url>${anypoint.exchange.host}/api/v2/maven</url>
       <layout>default</layout>
     </pluginRepository>
     <pluginRepository>
       <id>anypoint-exchange-v3</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/maven</url>
+      <url>${anypoint.exchange.host}/api/v3/maven</url>
       <layout>default</layout>
     </pluginRepository>
     <pluginRepository>
-      <id>anypoint-exchange-v3-pcl</id>
+      <id>anypoint-exchange-v3-lg</id>
       <name>Anypoint Exchange</name>
-      <url>https://maven.eu1.anypoint.mulesoft.com/api/v3/organizations/5f3eaae6-cac6-4ced-bb4a-0d131b0b4e9f/maven</url>
+      <url>${anypoint.exchange.host}/api/v3/organizations/${anypoint.org.id}/maven</url>
       <layout>default</layout>
     </pluginRepository>
     <pluginRepository>
